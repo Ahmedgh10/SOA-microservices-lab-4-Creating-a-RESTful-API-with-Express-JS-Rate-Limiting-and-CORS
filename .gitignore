@@ -1,0 +1,4 @@
+node_modules/
+myDataBase.sqlite
+npm-debug.log*
+.env

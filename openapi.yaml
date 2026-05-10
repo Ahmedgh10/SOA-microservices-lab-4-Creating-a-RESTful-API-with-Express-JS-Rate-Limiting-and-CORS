@@ -1,0 +1,104 @@
+openapi: 3.0.3
+info:
+  title: API Users
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+paths:
+  /:
+    get:
+      summary: Home
+      responses:
+        "200":
+          description: OK
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Create user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserInput"
+      responses:
+        "200":
+          description: OK
+  /personnes:
+    get:
+      summary: List users alias for CORS test
+      responses:
+        "200":
+          description: OK
+  /rate-limit-test:
+    get:
+      summary: Basic rate limit test route
+      responses:
+        "200":
+          description: OK
+  /rate-limit-demo:
+    get:
+      summary: Quick demo route limited to 3 requests per 15 minutes
+      responses:
+        "200":
+          description: OK
+        "429":
+          description: Too Many Requests
+  /users/{id}:
+    get:
+      summary: Get user
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      responses:
+        "200":
+          description: OK
+    put:
+      summary: Modify user
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserInput"
+      responses:
+        "200":
+          description: OK
+    delete:
+      summary: Delete user
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      responses:
+        "200":
+          description: OK
+  /secure:
+    get:
+      summary: Protected Keycloak test route
+      responses:
+        "200":
+          description: OK
+components:
+  parameters:
+    UserId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+  schemas:
+    UserInput:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          example: Ahmed
+        address:
+          type: string
+          example: Tunis

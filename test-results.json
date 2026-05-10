@@ -1,0 +1,74 @@
+{
+  "project": "SOA microservices lab 4 - Express REST API with Rate Limiting and CORS",
+  "testedAt": "2026-05-10",
+  "server": "http://localhost:3000",
+  "results": {
+    "cors": {
+      "request": "GET /personnes with Origin: http://localhost:4200",
+      "statusCode": 200,
+      "accessControlAllowOrigin": "*",
+      "responseExample": {
+        "message": "success",
+        "data": [
+          {
+            "id": 1,
+            "name": "Bob",
+            "address": "Tunis"
+          },
+          {
+            "id": 2,
+            "name": "Alice",
+            "address": "Sousse"
+          },
+          {
+            "id": 3,
+            "name": "Charlie",
+            "address": "Sfax"
+          }
+        ]
+      }
+    },
+    "swagger": {
+      "request": "GET /api-docs",
+      "statusCode": 200
+    },
+    "rateLimiting": {
+      "globalLimit": "100 requests per 15 minutes per IP",
+      "demoRoute": "/rate-limit-demo",
+      "demoLimit": "3 requests per 15 minutes per IP",
+      "simulation": [
+        {
+          "requestNumber": 1,
+          "statusCode": 200,
+          "body": {
+            "message": "success",
+            "route": "/rate-limit-demo"
+          }
+        },
+        {
+          "requestNumber": 2,
+          "statusCode": 200,
+          "body": {
+            "message": "success",
+            "route": "/rate-limit-demo"
+          }
+        },
+        {
+          "requestNumber": 3,
+          "statusCode": 200,
+          "body": {
+            "message": "success",
+            "route": "/rate-limit-demo"
+          }
+        },
+        {
+          "requestNumber": 4,
+          "statusCode": 429,
+          "body": {
+            "message": "Too many requests made from this IP, please try again after 15 minutes."
+          }
+        }
+      ]
+    }
+  }
+}
